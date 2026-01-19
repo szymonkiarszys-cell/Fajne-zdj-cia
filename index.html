@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Galeria ocen</title>
+<style>
+  body { font-family: Arial; text-align: center; background: #f0f0f0; }
+  .photo-container { margin: 20px; padding: 10px; border: 1px solid #ccc; background: #fff; display: inline-block; }
+  img { max-width: 200px; display: block; margin: 10px auto; }
+  input[type=number] { width: 50px; }
+</style>
+</head>
+<body>
+
+<h1>Galeria zdjęć z ocenami</h1>
+
+<input type="file" id="upload" accept="image/*">
+<button onclick="addPhoto()">Dodaj zdjęcie</button>
+
+<div id="gallery"></div>
+
+<script>
+let gallery = document.getElementById('gallery');
+
+function addPhoto() {
+  const fileInput = document.getElementById('upload');
+  const file = fileInput.files[0];
+  if (!file) return alert("Wybierz zdjęcie!");
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const container = document.createElement('div');
+    container.className = 'photo-container';
+
+    const img = document.createElement('img');
+    img.src = e.target.result;
+
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.min = 1;
+    input.max = 10;
+    input.value = 5;
+
+    const btn = document.createElement('button');
+    btn.textContent = 'Dodaj ocenę';
+    
+    const avg = document.createElement('p');
+    avg.textContent = "Średnia: 0";
+
+    let scores = [];
+
+    btn.onclick = function() {
+      const value = parseInt(input.value);
+      if (value >= 1 && value <= 10) {
+        scores.push(value);
+        const sum = scores.reduce((a,b)=>a+b,0);
+        const mean = (sum / scores.length).toFixed(2);
+        avg.textContent = "Średnia: " + mean + " / 10";
+      } else {
+        alert("Podaj liczbę od 1 do 10");
+      }
+    }
+
+    container.appendChild(img);
+    container.appendChild(input);
+    container.appendChild(btn);
+    container.appendChild(avg);
+
+    gallery.appendChild(container);
+  }
+
+  reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
+
